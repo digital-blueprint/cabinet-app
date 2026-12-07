@@ -1,10 +1,6 @@
 name: Build, Test and Publish
 on: [push, pull_request, workflow_dispatch]
 
-env:
-  # The Toolkit's Nextcloud dependencies currently support Node.js 24, but not 26.
-  NODE_VERSION: "24"
-
 jobs:
   check-submodule-pins:
     # Only relevant for production deployments: make sure the submodules are
@@ -40,7 +36,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: 26
           check-latest: true
           cache: "npm"
 
@@ -87,7 +83,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: 26
           check-latest: true
           registry-url: "https://registry.npmjs.org"
           cache: "npm"
