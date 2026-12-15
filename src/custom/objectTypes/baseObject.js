@@ -373,6 +373,13 @@ export class BaseFormElement extends ScopedElementsMixin(CustomLitElement) {
                 .button-row {
                     margin-top: 1em;
                     text-align: right;
+                    position: sticky;
+                    bottom: 0;
+                    right: 0;
+                    width: 100%;
+                    background-color: var(--dbp-background);
+                    padding-top: 10px;
+                    padding-bottom: 1px;
                 }
             `,
         ];
