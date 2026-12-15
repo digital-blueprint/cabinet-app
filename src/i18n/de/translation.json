@@ -120,7 +120,7 @@
         "filter-configuration": "Filterkonfiguration",
         "group-hide": "Alle Filter in Gruppe '{{name}}' verstecken",
         "group-show": "Alle Filter in Gruppe '{{name}}' anzeigen",
-        "save": "Speichern"
+        "save": "Speichern und schließen"
     },
     "hitbox": {
         "accessible-list": "Folgende Ergebnisse werden angezeigt",
