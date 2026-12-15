@@ -91,8 +91,11 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
             commonStyles.getGeneralCSS(false),
             // language=css
             css`
-                :host {
-                    --dbp-modal-max-width: 650px;
+                #filter-modal {
+                    --dbp-modal-width: 70%;
+                    --dbp-modal-max-width: 700px;
+                    --dbp-modal-min-width: 300px;
+                    --dbp-modal-min-height: auto;
                 }
 
                 #filter-modal .modal-title {
@@ -102,36 +105,36 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                 }
 
                 #filter-modal .modal-title h2 {
-                    font-weight: 600;
+                    font-weight: bolder;
                     font-size: 1.5em;
                     margin: 0;
                 }
 
-                #filter-modal .modal-content {
-                    display: grid;
-                    gap: 10px;
-                    grid-auto-flow: row;
-                    /* Add space for the scrollbar */
-                    margin-right: 5px;
-                }
-
-                #filter-modal .modal-content h3 {
+                #filter-modal .facets h3 {
                     font-size: 1.17em;
                 }
 
                 #filter-modal .modal-footer {
-                    display: grid;
+                    box-sizing: border-box;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
                     padding-top: 10px;
-                    /* We need spacing because of the spacing in #filter-modal .modal-content */
-                    margin-right: 3px;
-                    grid-template-columns: 1fr auto auto 1fr;
                     gap: 10px;
+                    min-width: 0;
                     width: 100%;
                 }
 
-                .modal-footer dbp-button:last-child {
-                    justify-self: end;
-                    margin-right: 3px;
+                .button-group {
+                    display: flex;
+                    gap: 10px;
+                    max-width: 100%;
+                    min-width: 0;
+                }
+
+                .modal-footer dbp-button {
+                    max-width: 100%;
+                    min-width: 0;
                 }
 
                 .facet-filter-icon {
@@ -141,20 +144,32 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                 }
 
                 .facets {
-                    max-width: 100%;
-                    margin: 0;
-                    list-style-type: none;
-                    padding: 0;
+                    box-sizing: border-box;
                     display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                    list-style: none;
+                    margin: 0;
+                    max-width: 100%;
+                    min-width: 0;
+                    padding: 0;
                     width: 100%;
+                    padding-right: 8px;
+                }
+
+                .facet-fields {
+                    min-width: 0;
                 }
 
                 .facet-field {
                     align-items: center;
-                    height: 50px;
                     border: 1px solid var(--dbp-muted);
+                    box-sizing: border-box;
+                    color: var(--dbp-content);
                     display: flex;
+                    height: 50px;
                     margin-bottom: 5px;
+                    max-width: 100%;
+                    min-width: 0;
                     width: 100%;
                 }
 
@@ -162,6 +177,7 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                     align-items: flex-end;
                     height: 50px;
                     display: flex;
+                    min-width: 0;
                     width: 100%;
                     margin-top: 0.5em;
                 }
@@ -169,68 +185,91 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                 .category-field h3 {
                     flex: 1;
                     margin-top: 0.5em;
-                }
-
-                .category-field dbp-icon-button {
-                    /* Compensate for the border of .facet-field  */
-                    margin-right: -1px;
+                    min-width: 0;
+                    overflow-wrap: anywhere;
                 }
 
                 .facet-button {
                     justify-content: center;
                     display: flex;
                     align-items: center;
-                    height: 50px;
-                    width: 50px;
-                    min-width: 50px;
-                    flex-grow: 0;
-                    cursor: pointer;
-                }
-
-                .facet-button dbp-icon {
-                    font-size: 1.3em;
-                    top: 0;
-                }
-
-                .facet-button.hidden,
-                .extended-menu.hidden {
-                    display: none !important;
+                    align-self: stretch;
+                    flex: 0 0 50px;
                 }
 
                 .facet-title {
-                    flex-grow: 2;
+                    flex: 1 1 auto;
+                    font-weight: 400;
+                    min-width: 0;
                     text-overflow: ellipsis;
                     overflow: hidden;
                     padding-left: 5px;
                     text-align: left;
+                    white-space: nowrap;
                 }
 
                 .facet-order {
                     background-color: var(--dbp-muted-surface);
                     color: var(--dbp-on-muted-surface);
-                    font-weight: bold;
+                    font-weight: bolder;
                 }
 
-                @media (max-width: 645px) {
+                .facet-field > dbp-icon-button {
+                    flex: 0 0 40px;
+                    font-size: 1.25rem;
+                }
+
+                .category-field dbp-icon-button {
+                    flex: 0 0 40px;
+                    font-size: 1.25rem;
+                }
+
+                @media only screen and (max-width: 768px) {
+                    #filter-modal {
+                        /* Account for the modal's 40px horizontal padding. */
+                        --dbp-modal-width: calc(100vw - 80px);
+                        --dbp-modal-max-width: calc(100vw - 80px);
+                        --dbp-modal-min-width: 0;
+                    }
+                }
+
+                @media only screen and (max-width: 490px) {
+                    #filter-modal {
+                        --dbp-modal-width: calc(100vw - 60px);
+                        --dbp-modal-max-width: calc(100vw - 60px);
+                    }
+
+                    .facet-button {
+                        flex-basis: 40px;
+                    }
+
+                    .facet-field > dbp-icon-button,
+                    .category-field dbp-icon-button {
+                        flex-basis: 36px;
+                    }
+                }
+
+                @media (max-width: 1000px) {
                     #filter-modal .modal-footer {
-                        grid-template-columns: 1fr 1fr;
-                        grid-template-rows: auto auto;
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
                     }
 
-                    .modal-footer dbp-button:nth-child(1) {
-                        grid-area: 2 / 1;
+                    .modal-footer .button-group {
+                        grid-column: 1 / -1;
+                        grid-row: 1;
+                        display: grid;
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
                     }
 
-                    .modal-footer dbp-button:nth-child(2) {
-                        grid-area: 1 / 1;
+                    .modal-footer > dbp-button:first-child {
+                        grid-column: 1;
+                        grid-row: 2;
                     }
 
-                    .modal-footer dbp-button:nth-child(3) {
-                        grid-area: 1 / 2;
-                    }
-
-                    .modal-footer dbp-button:nth-child(4) {
-                        grid-area: 2 / 2;
+                    .modal-footer > dbp-button:last-child {
+                        grid-column: 2;
+                        grid-row: 2;
                     }
 
                     #filter-modal .modal-footer dbp-button {
@@ -240,22 +279,15 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                     }
                 }
 
-                @media (max-width: 370px) {
-                    #filter-modal .modal-footer {
-                        grid-template-rows: auto auto auto auto;
-                        gap: 8px;
+                @media (max-width: 549px) {
+                    #filter-modal .modal-footer,
+                    .modal-footer .button-group {
+                        grid-template-columns: minmax(0, 1fr);
                     }
-                    .modal-footer dbp-button:nth-child(1) {
-                        grid-area: 3 / 1;
-                    }
-                    .modal-footer dbp-button:nth-child(3) {
-                        grid-area: 2 / 1 / 3 / 3;
-                    }
-                    .modal-footer dbp-button:nth-child(2) {
-                        grid-area: 1 / 1 / 2 / 3;
-                    }
-                    .modal-footer dbp-button:nth-child(4) {
-                        grid-area: 3 / 2;
+
+                    .modal-footer > dbp-button:last-child {
+                        grid-column: 1;
+                        grid-row: 3;
                     }
                 }
             `,
@@ -276,10 +308,6 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                 ${ref(this.modalRef)}
                 id="filter-modal"
                 modal-id="filter-modal"
-                width="600px"
-                height="80%"
-                min-width="300px"
-                min-height="80%"
                 subscribe="lang"
                 sticky-footer
                 @dbp-modal-closed="${this.onCloseModal}">
@@ -298,7 +326,9 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                             lang="${this.lang}"></dbp-notification>
                     </div>
                 </div>
-                <div slot="content" class="modal-content">${this.renderFacetList()}</div>
+                <ul slot="content" class="facets">
+                    ${this.renderFacetList()}
+                </ul>
                 <div slot="footer" class="modal-footer">
                     <dbp-button
                         title="${i18n.t('filter-settings.abort')}"
@@ -309,24 +339,26 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                         ${i18n.t('filter-settings.abort')}
                     </dbp-button>
 
-                    <dbp-button
-                        title="${i18n.t('filter-settings.all-filters-hide')}"
-                        type="is-secondary"
-                        no-spinner-on-click
-                        ?disabled="${buttonsDisabled}"
-                        @click="${this.hideAllFacets}">
-                        <dbp-icon name="source_icons_eye-off" aria-hidden="true"></dbp-icon>
-                        ${i18n.t('filter-settings.all-filters-hide')}
-                    </dbp-button>
-                    <dbp-button
-                        title="${i18n.t('filter-settings.all-filters-show')}"
-                        type="is-secondary"
-                        no-spinner-on-click
-                        ?disabled=${buttonsDisabled}
-                        @click="${this.showAllFacets}">
-                        <dbp-icon name="source_icons_eye-empty" aria-hidden="true"></dbp-icon>
-                        ${i18n.t('filter-settings.all-filters-show')}
-                    </dbp-button>
+                    <div class="button-group">
+                        <dbp-button
+                            title="${i18n.t('filter-settings.all-filters-hide')}"
+                            type="is-secondary"
+                            no-spinner-on-click
+                            ?disabled="${buttonsDisabled}"
+                            @click="${this.hideAllFacets}">
+                            <dbp-icon name="source_icons_eye-off" aria-hidden="true"></dbp-icon>
+                            ${i18n.t('filter-settings.all-filters-hide')}
+                        </dbp-button>
+                        <dbp-button
+                            title="${i18n.t('filter-settings.all-filters-show')}"
+                            type="is-secondary"
+                            no-spinner-on-click
+                            ?disabled=${buttonsDisabled}
+                            @click="${this.showAllFacets}">
+                            <dbp-icon name="source_icons_eye-empty" aria-hidden="true"></dbp-icon>
+                            ${i18n.t('filter-settings.all-filters-show')}
+                        </dbp-button>
+                    </div>
 
                     <dbp-button
                         title="${i18n.t('filter-settings.save')}"
@@ -357,7 +389,7 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
                 <li class="facet-fields ${item.id}" data-index="${key}">
                     <div class="facet-field">
                         <span class="facet-button facet-order">${this.facetNumber}</span>
-                        <span class="facet-title"><strong>${item.name}</strong></span>
+                        <span class="facet-title">${item.name}</span>
                         ${this.renderFacetVisibilityIconButton(item)}
                     </div>
                 </li>
@@ -425,17 +457,13 @@ export class CabinetFilterSettings extends ScopedElementsMixin(
     renderFacetList() {
         if (!this.facetConfigs || this.facetConfigs.length === 0) {
             return html`
-                <p>No facets configured.</p>
+                <li>No facets configured.</li>
             `;
         }
 
         this.facetNumber = 0;
 
-        return html`
-            <ul class="facets">
-                ${this.facetConfigs.map(this.renderFacetListItem.bind(this))}
-            </ul>
-        `;
+        return this.facetConfigs.map(this.renderFacetListItem.bind(this));
     }
 
     onCloseModal() {
